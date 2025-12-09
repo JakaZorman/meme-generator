@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Tvoj meme{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6 text-center">
+
+      <h1 class="h3 mb-3">Tvoj ultra smešen meme</h1>
+
+      <p>
+        <a class="btn btn-outline-light btn-sm" href="{{ url_for('index') }}">
+          Nazaj na obrazec
+        </a>
+      </p>
+
+      <img
+        src="{{ meme_url }}"
+        alt="Meme"
+        class="img-fluid rounded shadow"
+      >
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Ustvari meme{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+      <div class="card bg-light text-dark shadow">
+        <div class="card-body">
+          <h1 class="h3 mb-3 text-center">Ustvari svoj meme</h1>
+
+          {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label class="form-label">Izberi sliko</label>
+              <input
+                class="form-control"
+                type="file"
+                name="image"
+                accept="image/*"
+                required
+              >
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Zgornji tekst</label>
+              <input
+                class="form-control"
+                type="text"
+                name="top_text"
+                placeholder="Zgornji tekst"
+              >
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Spodnji tekst</label>
+              <input
+                class="form-control"
+                type="text"
+                name="bottom_text"
+                placeholder="Spodnji tekst"
+              >
+            </div>
+
+            <div class="d-grid">
+              <button class="btn btn-primary" type="submit">
+                Ustvari meme
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}
